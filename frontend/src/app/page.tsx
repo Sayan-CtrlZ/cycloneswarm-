@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import FleetSidebar from "@/components/FleetSidebar";
 import InspectorSidebar, { type InspectorTab } from "@/components/InspectorSidebar";
 import SurveyMap from "@/components/SurveyMap";
@@ -660,14 +659,16 @@ export default function CycloneSwarmPage() {
             ))}
           </div>
 
-          <Link
+          <a
             href="/digital-twin"
+            target="_blank"
+            rel="noopener noreferrer"
             className="sb-btn sb-btn-sm sb-btn-active"
             style={{ textDecoration: "none", whiteSpace: "nowrap", marginLeft: 4 }}
-            title="Open live Cyberwave 3D digital twin"
+            title="Open live Cyberwave 3D digital twin in a new tab"
           >
-            Digital Twin
-          </Link>
+            Digital Twin ↗
+          </a>
         </div>
 
         <div className="header-controls">

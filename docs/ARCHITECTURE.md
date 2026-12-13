@@ -102,8 +102,8 @@ When `CYBERWAVE_API_KEY` is configured on the FastAPI backend:
 
 ## 7. Frontend Workbench (`frontend/src/`)
 
-- **[`page.tsx`](../frontend/src/app/page.tsx):** Orchestrates state, WebSocket client (`/stream`) or 30 Hz `BrowserSimulator`, resizable 3-pane layout, header navigation (including the `/digital-twin` link), and theme switching (`dark` / `light`).
-- **[`digital-twin/page.tsx`](../frontend/src/app/digital-twin/page.tsx):** Dedicated live Cyberwave 3D digital twin embed page (`/digital-twin`) with navigation back to `/` and external link to the public Cyberwave workspace.
+- **[`page.tsx`](../frontend/src/app/page.tsx):** Orchestrates state, WebSocket client (`/stream`) or 30 Hz `BrowserSimulator`, resizable 3-pane layout, header navigation (including the **Digital Twin ↗** link opening `/digital-twin` in a new tab without interrupting the active survey), and theme switching (`dark` / `light`).
+- **[`digital-twin/page.tsx`](../frontend/src/app/digital-twin/page.tsx):** Standalone full-viewport Cyberwave live digital twin embed (`/digital-twin`) with only an **Open in Cyberwave ↗** button and no other workbench UI.
 - **[`SurveyMap.tsx`](../frontend/src/components/SurveyMap.tsx):** 60 FPS HTML5 Canvas 2D map showing coastal terrain, scanned vs. unscanned grid cells, drone radar cones, issues, and shelter routes.
 - **[`Twin3DView.tsx`](../frontend/src/components/Twin3DView.tsx):** Continuously mounted Three.js WebGL scene (`#2d` / `#3d` cross-faded without losing WebGL context) with quadcopters, flood water plane, shelters, broken bridge slabs, and 3D hazard beacons.
 - **[`FleetSidebar.tsx`](../frontend/src/components/FleetSidebar.tsx):** Live per-drone battery, altitude, RPM, strip assignment, and fault injection button.
