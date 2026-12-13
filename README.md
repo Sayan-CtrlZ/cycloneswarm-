@@ -32,7 +32,8 @@
 11. [Running the Application](#running-the-application)
 12. [Running Tests](#running-tests)
 13. [API and WebSocket Reference](#api-and-websocket-reference)
-14. [Post-Hackathon Roadmap](#post-hackathon-roadmap)
+14. [Deploying to Vercel](#deploying-to-vercel)
+15. [Post-Hackathon Roadmap](#post-hackathon-roadmap)
 
 ---
 
@@ -169,15 +170,22 @@ cycloneswarm/
 │   ├── db.py                    # SQLite persistence & fleet speed-up benchmark store
 │   ├── cyberwave_adapter.py     # Cyberwave MQTT/REST twin synchronization adapter
 │   ├── models.py                # Pydantic v2 schemas
+│   ├── Dockerfile               # Container definition for Render/Railway/Fly.io
+│   ├── Procfile                 # Process command for PaaS deployments
+│   ├── requirements.txt         # Python runtime dependencies
 │   ├── test_simulator.py        # Core fleet coverage, speed-up, & briefing suite
 │   ├── test_full_app.py         # Fault re-tasking, routing, SQLite, & guardrail suite
 │   ├── smoke_test_cyberwave.py  # Cyberwave connectivity smoke test
 │   └── e2e_live_test.py         # End-to-end live server & WebSocket integration test
 ├── frontend/
 │   ├── package.json             # Next.js 15 / React 19 / Three.js dependencies
+│   ├── next.config.ts           # Next.js configuration
+│   ├── vercel.json              # Vercel framework & security header config
+│   ├── .env.example             # Frontend / Vercel environment variable template
 │   ├── public/                  # Screenshots and recorded run snapshots
 │   └── src/
 │       ├── app/
+│       │   ├── api/             # Vercel serverless AI routes (/api/briefing, /api/ai/*)
 │       │   ├── globals.css      # Dark & Light theme studio stylesheet
 │       │   ├── layout.tsx       # Root layout and metadata
 │       │   └── page.tsx         # Workbench orchestrator & WebSocket client
@@ -187,6 +195,8 @@ cycloneswarm/
 │       │   ├── SurveyMap.tsx        # 60 FPS 2D coverage, hazard, & route canvas
 │       │   ├── Twin3DView.tsx       # Interactive Three.js 3D coastal twin
 │       │   └── TimelineBar.tsx      # Keyframe timeline replay scrubber
+│       ├── lib/aiServer.ts          # Guardrailed serverless AI client for Next.js API routes
+│       ├── utils/browserSimulator.ts # Standalone 30 Hz browser simulation engine
 │       ├── utils/offlineHelpers.ts  # Client-side CSV export & local template helpers
 │       └── types/cyclone.ts         # Shared TypeScript interfaces
 ├── docs/                        # Product Requirements Document (CycloneSwarm_PRD_BW.pdf)
@@ -245,14 +255,14 @@ From the repository root:
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install fastapi uvicorn pydantic numpy httpx python-dotenv websockets cyberwave paho-mqtt
+pip install -r backend/requirements.txt
 ```
 
 **macOS / Linux:**
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install fastapi uvicorn pydantic numpy httpx python-dotenv websockets cyberwave paho-mqtt
+pip install -r backend/requirements.txt
 ```
 
 ### 4. Install frontend dependencies
@@ -339,6 +349,75 @@ npm run build
 | `GET` / `DELETE` | `/runs/{record_id}` | Load a saved run for replay or delete a stored run |
 | `GET` | `/export/csv` | Download issue log (with causes and recommended actions) as a CSV report |
 | `WS` | `/stream` | Live event stream (`scenario.sync`, `drone.position`, `issue.detected`, `routing.updated`, `survey.complete`) |
+
+---
+
+## Deploying to Vercel
+
+### How Backend vs. Frontend Works on Vercel
+
+Vercel hosts **only the Next.js `frontend/` application** (static assets, UI, and Next.js serverless API routes under `frontend/src/app/api/`). It does **not** run the stateful Python FastAPI `backend/` server, because `backend/` relies on a continuous 30 Hz background loop, a persistent `/stream` WebSocket server, a persistent TLS MQTT connection to Cyberwave (`mqtt.cyberwave.com:8883`), and local SQLite persistence (`backend/cycloneswarm.db`), which are incompatible with stateless serverless functions.
+
+Because of this, CycloneSwarm supports two deployment architectures:
+
+| Mode | Where Simulation Runs | AI Endpoints | Cyberwave MQTT & SQLite |
+| :--- | :--- | :--- | :--- |
+| **1. Standalone on Vercel** *(Default)* | Browser (`BrowserSimulator` at 30 Hz) | Vercel Serverless Functions (`/api/briefing`, `/api/ai/analyze`, `/api/ai/ask`) | Not active (`localStorage` used for saved runs) |
+| **2. Full-Stack (Vercel + Container Host)** | Hosted FastAPI `backend/` (Render, Railway, Fly.io) | Hosted FastAPI `/briefing`, `/ai/analyze`, `/ai/ask` | Active (with persistent disk for SQLite if configured) |
+
+---
+
+### Option 1: Standalone Vercel Deployment (Recommended, Zero External Server)
+
+Deploys the full 2D/3D workbench, 30 Hz multi-drone simulation, fault re-tasking, Dijkstra routing, timeline replay, CSV export, and guardrailed AI routes directly on Vercel.
+
+#### Via Vercel Dashboard (Git Import)
+1. Push your repository to GitHub/GitLab/Bitbucket (ensure `.env` is **not** committed; it is already listed in `.gitignore`).
+2. In the [Vercel Dashboard](https://vercel.com/new), click **Add New → Project** and import your repository.
+3. Under **Configure Project**:
+   - **Root Directory:** Click **Edit** and select `frontend`.
+   - **Framework Preset:** `Next.js` (auto-detected; uses [`frontend/vercel.json`](frontend/vercel.json) and [`frontend/next.config.ts`](frontend/next.config.ts)).
+4. Under **Environment Variables** *(optional)*:
+   - Leave `NEXT_PUBLIC_API_URL` **unset** (or empty) so the app activates `BrowserSimulator` automatically.
+   - To enable live LLM-phrased briefings, crew triage, and Q&A on Vercel's serverless routes, add:
+     - `PRUNE_API_KEY` = your Prune key
+     - `PRUNE_MODEL` = `gemini-2.5-flash` *(optional, defaults to `gemini-2.5-flash`)*
+   - *(Optional fallback)* `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` for an OpenAI-compatible provider such as Featherless.
+   - Without any AI key, the Next.js `/api/*` routes automatically fall back to deterministic verified templates and rule-based triage.
+5. Click **Deploy**.
+
+#### Via Vercel CLI
+Run from the `frontend/` directory:
+
+```bash
+cd frontend
+npx vercel login
+npx vercel        # follow prompts (Root Directory is already frontend/)
+npx vercel --prod # deploy to production
+```
+
+*(Add secrets before `--prod` via `npx vercel env add PRUNE_API_KEY production` or in the Vercel Dashboard.)*
+
+---
+
+### Option 2: Full-Stack Deployment (Vercel Frontend + Hosted FastAPI Backend)
+
+Use this mode if you want the live Python FastAPI backend, `/stream` WebSocket updates, server-side SQLite runs, and **Cyberwave 30 Hz TLS MQTT twin mirroring**.
+
+1. **Deploy `backend/` to a container/PaaS host** (Render, Railway, or Fly.io):
+   - Root/build context: `backend/`
+   - Uses [`backend/Dockerfile`](backend/Dockerfile), [`backend/Procfile`](backend/Procfile), or [`backend/requirements.txt`](backend/requirements.txt).
+   - Start command: `uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}`
+   - Set backend environment variables:
+     - `CYBERWAVE_API_KEY` and `CYBERWAVE_ENVIRONMENT_ID` *(if using Cyberwave)*
+     - `PRUNE_API_KEY` and `PRUNE_MODEL=gemini-2.5-flash` *(if using Prune AI)*
+     - `ALLOWED_ORIGIN_REGEX=https://.*\.vercel\.app` *(already the default in [`backend/main.py`](backend/main.py))*
+     - If you attach a **custom domain** to Vercel, also set `ALLOWED_ORIGINS=https://your-domain.com`.
+2. **Deploy `frontend/` to Vercel** (same steps as Option 1, Root Directory = `frontend`), and in **Vercel → Project Settings → Environment Variables** set:
+   - `NEXT_PUBLIC_API_URL=https://your-backend-host.example.com` *(no trailing slash; the frontend automatically converts `https://` to `wss://` for `/stream`)*
+3. **Redeploy** the Vercel project after setting `NEXT_PUBLIC_API_URL` (Next.js inlines `NEXT_PUBLIC_*` variables at build time).
+
+> **Note:** On free container tiers that sleep when idle, the initial `GET /state` check has a `3.5s` timeout in `frontend/src/app/page.tsx`; if the backend is waking from cold start, the frontend gracefully falls back to `BrowserSimulator` until reloaded. Also, SQLite (`backend/cycloneswarm.db`) requires a persistent volume on hosts with ephemeral filesystems.
 
 ---
 

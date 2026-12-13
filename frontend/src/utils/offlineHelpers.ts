@@ -127,13 +127,13 @@ export function buildLocalBriefing(
   } else {
     const verb = snapshot.status === "completed" ? "complete" : "in progress";
     const hLine = highs.length
-      ? "High priority: " + highs.map((i) => `${i.title.toLowerCase()} at ${i.grid_ref} (${i.cause})`).join("; ") + "."
+      ? "High priority: " + highs.map((i) => `${(i.title || i.type || "hazard").toLowerCase()} at ${i.grid_ref || "B2"} (${i.cause || "cyclone impact"})`).join("; ") + "."
       : "High priority: none reported so far.";
     const mLine = meds.length
       ? "Medium priority: " +
         meds
           .slice(0, 4)
-          .map((i) => `${i.title.toLowerCase()} at ${i.grid_ref} (${i.cause})`)
+          .map((i) => `${(i.title || i.type || "hazard").toLowerCase()} at ${i.grid_ref || "B2"} (${i.cause || "cyclone impact"})`)
           .join("; ") +
         "."
       : "";

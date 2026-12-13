@@ -19,10 +19,26 @@ import type {
   ScenarioSnapshot,
   TimelineKeyframe,
 } from "@/types/cyclone";
+import {
+  BrowserSimulator,
+  deleteBrowserRun,
+  loadBrowserSavedRuns,
+  saveBrowserRun,
+} from "@/utils/browserSimulator";
 import { buildLocalBriefing } from "@/utils/offlineHelpers";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-const WS_BASE = API_BASE.replace(/^http/i, "ws");
+const EXPLICIT_API = (process.env.NEXT_PUBLIC_API_URL || "").trim().replace(/\/+$/, "");
+
+function resolveDefaultApiBase(): string {
+  if (EXPLICIT_API) return EXPLICIT_API;
+  if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    if (host === "localhost" || host === "127.0.0.1") {
+      return "http://127.0.0.1:8000";
+    }
+  }
+  return "";
+}
 
 export default function CycloneSwarmPage() {
   const [snapshot, setSnapshot] = useState<ScenarioSnapshot | null>(null);
@@ -32,6 +48,9 @@ export default function CycloneSwarmPage() {
   const [issues, setIssues] = useState<IssueRecord[]>([]);
   const [routing, setRouting] = useState<RoutingSummary | null>(null);
   const [timelineFrames, setTimelineFrames] = useState<TimelineKeyframe[]>([]);
+
+  const [backendMode, setBackendMode] = useState<"detecting" | "remote" | "local">("detecting");
+  const [apiBase, setApiBase] = useState<string>(EXPLICIT_API);
 
   const [fleetInput, setFleetInput] = useState<number>(5);
   const [speedInput, setSpeedInput] = useState<number>(1);
@@ -74,6 +93,8 @@ export default function CycloneSwarmPage() {
     startVal: number;
   } | null>(null);
   const replayTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const localSimRef = useRef<BrowserSimulator | null>(null);
+  const localTickRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: light)").matches) {
@@ -136,109 +157,178 @@ export default function CycloneSwarmPage() {
     setSpeedInput(payload.snapshot.speed);
   }, []);
 
-  const fetchRuns = useCallback(async () => {
+  const activateLocalEngine = useCallback(() => {
+    if (!localSimRef.current) {
+      localSimRef.current = new BrowserSimulator();
+    }
+    setBackendMode("local");
+    setStatusError(null);
+    applyFullState(localSimRef.current.fullPayload());
+    setRunsData(loadBrowserSavedRuns().list);
+  }, [applyFullState]);
+
+  const fetchRuns = useCallback(async (base: string, mode: "remote" | "local") => {
+    if (mode === "local") {
+      setRunsData(loadBrowserSavedRuns().list);
+      return;
+    }
     try {
-      const res = await fetch(`${API_BASE}/runs`);
+      const res = await fetch(`${base}/runs`);
       if (res.ok) setRunsData(await res.json());
     } catch {
       // ignore
     }
   }, []);
 
-  const fetchState = useCallback(async () => {
-    try {
-      const res = await fetch(`${API_BASE}/state`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data: FullStatePayload = await res.json();
-      applyFullState(data);
-      setStatusError(null);
-      fetchRuns();
-    } catch {
-      setStatusError("Backend unreachable on :8000 — start FastAPI server to connect.");
-    }
-  }, [applyFullState, fetchRuns]);
-
-  const fetchBriefing = useCallback(
-    async (lang: "en" | "hi" | "or", refresh = false) => {
-      try {
-        const res = await fetch(`${API_BASE}/briefing?lang=${lang}&refresh=${refresh}`);
-        if (!res.ok) return;
-        const data: BriefingResponse = await res.json();
-        setBriefing(data);
-      } catch {
-        if (snapshot) setBriefing(buildLocalBriefing(snapshot, issues, lang));
-      }
-    },
-    [snapshot, issues]
-  );
-
+  // Initialize either remote FastAPI backend or standalone Vercel browser engine
   useEffect(() => {
-    fetchState();
+    const resolvedBase = resolveDefaultApiBase();
+    setApiBase(resolvedBase);
+
+    if (!resolvedBase) {
+      activateLocalEngine();
+      return;
+    }
+
     let ws: WebSocket | null = null;
     let closed = false;
 
-    const connectWs = () => {
-      if (closed) return;
-      ws = new WebSocket(`${WS_BASE}/stream`);
-      ws.onopen = () => {
+    const bootRemote = async () => {
+      try {
+        const res = await fetch(`${resolvedBase}/state`, { signal: AbortSignal.timeout(3500) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data: FullStatePayload = await res.json();
+        if (closed) return;
+        setBackendMode("remote");
         setStatusError(null);
-      };
-      ws.onclose = () => {
-        if (!closed) {
-          setTimeout(connectWs, 2500);
-        }
-      };
-      ws.onmessage = (msg) => {
-        try {
-          const parsed = JSON.parse(msg.data);
-          const ev = parsed.event;
-          const data = parsed.data;
-          if (ev === "scenario.sync" || ev === "scenario.reset" || ev === "survey.status") {
-            setScrubIndex(null);
-            setReplayPlaying(false);
-            applyFullState(data);
-          } else if (ev === "drone.position") {
-            setDrones(data.drones);
-            if (data.routing) setRouting(data.routing);
-            setSnapshot((prev) =>
-              prev
-                ? {
-                    ...prev,
-                    elapsed_s: data.elapsed_s,
-                    coverage_pct: data.coverage_pct,
-                    land_cells_scanned: data.land_cells_scanned,
-                    land_cells_total: data.land_cells_total,
-                    issue_count: data.issue_count,
-                    high_priority_count: data.high_priority_count,
-                  }
-                : prev
-            );
-            if (Array.isArray(data.newly_scanned_indices) && data.newly_scanned_indices.length > 0) {
-              setScannedOrder((prev) => [...prev, ...data.newly_scanned_indices]);
+        applyFullState(data);
+        fetchRuns(resolvedBase, "remote");
+
+        const wsUrl = resolvedBase.replace(/^http/i, "ws") + "/stream";
+        const connectWs = () => {
+          if (closed) return;
+          ws = new WebSocket(wsUrl);
+          ws.onopen = () => setStatusError(null);
+          ws.onclose = () => {
+            if (!closed) setTimeout(connectWs, 2500);
+          };
+          ws.onmessage = (msg) => {
+            try {
+              const parsed = JSON.parse(msg.data);
+              const ev = parsed.event;
+              const frameData = parsed.data;
+              if (ev === "scenario.sync" || ev === "scenario.reset" || ev === "survey.status") {
+                setScrubIndex(null);
+                setReplayPlaying(false);
+                applyFullState(frameData);
+              } else if (ev === "drone.position") {
+                setDrones(frameData.drones);
+                if (frameData.routing) setRouting(frameData.routing);
+                setSnapshot((prev) =>
+                  prev
+                    ? {
+                        ...prev,
+                        elapsed_s: frameData.elapsed_s,
+                        coverage_pct: frameData.coverage_pct,
+                        land_cells_scanned: frameData.land_cells_scanned,
+                        land_cells_total: frameData.land_cells_total,
+                        issue_count: frameData.issue_count,
+                        high_priority_count: frameData.high_priority_count,
+                      }
+                    : prev
+                );
+                if (Array.isArray(frameData.newly_scanned_indices) && frameData.newly_scanned_indices.length > 0) {
+                  setScannedOrder((prev) => [...prev, ...frameData.newly_scanned_indices]);
+                }
+              } else if (ev === "issue.detected") {
+                setIssues((prev) => (prev.some((x) => x.id === frameData.id) ? prev : [frameData, ...prev]));
+              } else if (ev === "routing.updated") {
+                setRouting(frameData);
+              } else if (ev === "survey.complete") {
+                applyFullState(frameData);
+                fetchRuns(resolvedBase, "remote");
+              }
+            } catch {
+              // ignore
             }
-          } else if (ev === "issue.detected") {
-            setIssues((prev) => {
-              if (prev.some((x) => x.id === data.id)) return prev;
-              return [data, ...prev];
-            });
-          } else if (ev === "routing.updated") {
-            setRouting(data);
-          } else if (ev === "survey.complete") {
-            applyFullState(data);
-            fetchRuns();
-          }
-        } catch {
-          // Ignore malformed frame
+          };
+        };
+        connectWs();
+      } catch {
+        if (!closed) {
+          activateLocalEngine();
         }
-      };
+      }
     };
 
-    connectWs();
+    bootRemote();
     return () => {
       closed = true;
       ws?.close();
     };
-  }, [applyFullState, fetchState, fetchRuns]);
+  }, [activateLocalEngine, applyFullState, fetchRuns]);
+
+  // 30 Hz simulation loop when running in standalone browser/Vercel mode
+  useEffect(() => {
+    if (backendMode !== "local" || snapshot?.status !== "running") {
+      if (localTickRef.current) {
+        clearInterval(localTickRef.current);
+        localTickRef.current = null;
+      }
+      return;
+    }
+
+    localTickRef.current = setInterval(() => {
+      const sim = localSimRef.current;
+      if (!sim || sim.status !== "running") return;
+      const dtSim = (1 / 30) * sim.speed;
+      const { completedNow } = sim.step(dtSim);
+      const payload = sim.fullPayload();
+      applyFullState(payload);
+      if (completedNow) {
+        setRunsData(saveBrowserRun(payload));
+      }
+    }, 33);
+
+    return () => {
+      if (localTickRef.current) {
+        clearInterval(localTickRef.current);
+        localTickRef.current = null;
+      }
+    };
+  }, [backendMode, snapshot?.status, applyFullState]);
+
+  const fetchBriefing = useCallback(
+    async (lang: "en" | "hi" | "or", refresh = false) => {
+      if (!snapshot) return;
+      if (backendMode === "local") {
+        try {
+          const res = await fetch("/api/briefing", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ snapshot, lang }),
+          });
+          if (res.ok) {
+            setBriefing(await res.json());
+            return;
+          }
+        } catch {
+          // fallback below
+        }
+        setBriefing(buildLocalBriefing(snapshot, issues, lang));
+        return;
+      }
+
+      try {
+        const res = await fetch(`${apiBase}/briefing?lang=${lang}&refresh=${refresh}`);
+        if (!res.ok) return;
+        setBriefing(await res.json());
+      } catch {
+        setBriefing(buildLocalBriefing(snapshot, issues, lang));
+      }
+    },
+    [backendMode, apiBase, snapshot, issues]
+  );
 
   useEffect(() => {
     if (!snapshot) return;
@@ -277,9 +367,14 @@ export default function CycloneSwarmPage() {
     setScrubIndex(null);
     setReplayPlaying(false);
     setAiTriage(null);
+    if (backendMode === "local" && localSimRef.current) {
+      localSimRef.current.speed = speedInput;
+      applyFullState(localSimRef.current.start());
+      return;
+    }
     setLoadingAction(true);
     try {
-      const res = await fetch(`${API_BASE}/survey/start`, {
+      const res = await fetch(`${apiBase}/survey/start`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ speed: speedInput }),
@@ -292,10 +387,16 @@ export default function CycloneSwarmPage() {
 
   const handlePauseResume = async () => {
     if (!snapshot) return;
+    if (backendMode === "local" && localSimRef.current) {
+      const next =
+        snapshot.status === "running" ? localSimRef.current.pause() : localSimRef.current.resume();
+      applyFullState(next);
+      return;
+    }
     setLoadingAction(true);
     try {
       const endpoint = snapshot.status === "running" ? "/survey/pause" : "/survey/resume";
-      const res = await fetch(`${API_BASE}${endpoint}`, { method: "POST" });
+      const res = await fetch(`${apiBase}${endpoint}`, { method: "POST" });
       if (res.ok) applyFullState(await res.json());
     } finally {
       setLoadingAction(false);
@@ -305,13 +406,17 @@ export default function CycloneSwarmPage() {
   const handleResetScenario = async (nextFleet = fleetInput) => {
     setScrubIndex(null);
     setReplayPlaying(false);
-    setLoadingAction(true);
     setSelectedIssueId(null);
     setBriefing(null);
     setAiTriage(null);
     setQaHistory([]);
+    if (backendMode === "local" && localSimRef.current) {
+      applyFullState(localSimRef.current.resetScenario(nextFleet, speedInput));
+      return;
+    }
+    setLoadingAction(true);
     try {
-      const res = await fetch(`${API_BASE}/scenario`, {
+      const res = await fetch(`${apiBase}/scenario`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -330,7 +435,11 @@ export default function CycloneSwarmPage() {
 
   const handleSpeedChange = async (nextSpeed: number) => {
     setSpeedInput(nextSpeed);
-    await fetch(`${API_BASE}/survey/speed`, {
+    if (backendMode === "local" && localSimRef.current) {
+      localSimRef.current.speed = nextSpeed;
+      return;
+    }
+    await fetch(`${apiBase}/survey/speed`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ speed: nextSpeed }),
@@ -338,7 +447,11 @@ export default function CycloneSwarmPage() {
   };
 
   const handleInjectFault = async (droneId: string) => {
-    const res = await fetch(`${API_BASE}/fleet/${droneId}/fault`, { method: "POST" });
+    if (backendMode === "local" && localSimRef.current) {
+      applyFullState(localSimRef.current.injectFault(droneId));
+      return;
+    }
+    const res = await fetch(`${apiBase}/fleet/${droneId}/fault`, { method: "POST" });
     if (res.ok) {
       const data = await res.json();
       if (data.payload) applyFullState(data.payload);
@@ -346,9 +459,12 @@ export default function CycloneSwarmPage() {
   };
 
   const handleIssueStatus = async (issueId: string, status: "verified" | "dismissed") => {
-    const nextIssues = issues.map((i) => (i.id === issueId ? { ...i, status } : i));
-    setIssues(nextIssues);
-    const res = await fetch(`${API_BASE}/issues/${issueId}`, {
+    if (backendMode === "local" && localSimRef.current) {
+      applyFullState(localSimRef.current.setIssueStatus(issueId, status));
+      return;
+    }
+    setIssues((prev) => prev.map((i) => (i.id === issueId ? { ...i, status } : i)));
+    const res = await fetch(`${apiBase}/issues/${issueId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status }),
@@ -360,9 +476,15 @@ export default function CycloneSwarmPage() {
   };
 
   const handleRunAiTriage = async () => {
+    if (!snapshot) return;
     setAiLoading(true);
     try {
-      const res = await fetch(`${API_BASE}/ai/analyze`, { method: "POST" });
+      const url = backendMode === "local" ? "/api/ai/analyze" : `${apiBase}/ai/analyze`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: backendMode === "local" ? JSON.stringify({ snapshot, routing }) : undefined,
+      });
       if (res.ok) {
         setAiTriage(await res.json());
       } else {
@@ -376,12 +498,18 @@ export default function CycloneSwarmPage() {
   };
 
   const handleAskAi = async (question: string) => {
+    if (!snapshot) return;
     setQaLoading(true);
     try {
-      const res = await fetch(`${API_BASE}/ai/ask`, {
+      const url = backendMode === "local" ? "/api/ai/ask" : `${apiBase}/ai/ask`;
+      const payload =
+        backendMode === "local"
+          ? { question, lang: briefLang, snapshot, routing }
+          : { question, lang: briefLang };
+      const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, lang: briefLang }),
+        body: JSON.stringify(payload),
       });
       if (res.ok) {
         const data: AiAskResponse = await res.json();
@@ -404,7 +532,7 @@ export default function CycloneSwarmPage() {
       setQaHistory((prev) => [
         {
           question,
-          answer: "Unable to reach CycloneSwarm AI backend.",
+          answer: "Unable to reach CycloneSwarm AI service.",
           provider: "cycloneswarm-ai",
           model: "cycloneswarm-ai",
           latency_ms: 0,
@@ -418,7 +546,18 @@ export default function CycloneSwarmPage() {
   };
 
   const handleLoadSavedRun = async (id: string) => {
-    const res = await fetch(`${API_BASE}/runs/${id}`);
+    if (backendMode === "local") {
+      const { payloads } = loadBrowserSavedRuns();
+      const found = payloads[id];
+      if (found) {
+        setScrubIndex(null);
+        setReplayPlaying(false);
+        applyFullState(found);
+        setBriefing(buildLocalBriefing(found.snapshot, found.snapshot.issues, briefLang));
+      }
+      return;
+    }
+    const res = await fetch(`${apiBase}/runs/${id}`);
     if (res.ok) {
       const data: FullStatePayload = await res.json();
       setScrubIndex(null);
@@ -429,13 +568,21 @@ export default function CycloneSwarmPage() {
   };
 
   const handleDeleteSavedRun = async (id: string) => {
-    const res = await fetch(`${API_BASE}/runs/${id}`, { method: "DELETE" });
-    if (res.ok) fetchRuns();
+    if (backendMode === "local") {
+      setRunsData(deleteBrowserRun(id));
+      return;
+    }
+    const res = await fetch(`${apiBase}/runs/${id}`, { method: "DELETE" });
+    if (res.ok) fetchRuns(apiBase, "remote");
   };
 
   const handleSaveCurrentRun = async () => {
-    const res = await fetch(`${API_BASE}/runs/save`, { method: "POST" });
-    if (res.ok) fetchRuns();
+    if (backendMode === "local" && localSimRef.current) {
+      setRunsData(saveBrowserRun(localSimRef.current.fullPayload()));
+      return;
+    }
+    const res = await fetch(`${apiBase}/runs/save`, { method: "POST" });
+    if (res.ok) fetchRuns(apiBase, "remote");
   };
 
   const activeFrame =
@@ -598,8 +745,8 @@ export default function CycloneSwarmPage() {
       {statusError && (
         <div className="error-strip">
           <span>{statusError}</span>
-          <button className="sb-btn sb-btn-sm" onClick={fetchState}>
-            Retry
+          <button className="sb-btn sb-btn-sm" onClick={() => setStatusError(null)}>
+            Dismiss
           </button>
         </div>
       )}
@@ -624,7 +771,6 @@ export default function CycloneSwarmPage() {
         )}
 
         <main className="center-pane" ref={centerRef}>
-          {/* Both 2D and 3D stay continuously mounted for zero-jerk cross-fade switching */}
           <div className="viewport-stack">
             <div
               className={`viewport-layer ${viewMode === "2d" ? "active" : "inactive"}`}
