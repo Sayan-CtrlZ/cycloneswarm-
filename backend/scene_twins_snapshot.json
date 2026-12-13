@@ -1,0 +1,842 @@
+[
+  {
+    "uuid": "c5d335d6-1202-4687-a786-969a9ae7d9b7",
+    "name": "Odisha Cyclone Shelter 1",
+    "asset_uuid": "976b02b3-b6d0-4259-83c7-5bd32d572451",
+    "x": -31.0,
+    "y": 26.0,
+    "z": 1.993
+  },
+  {
+    "uuid": "ebcfcf71-bab6-4db0-b011-ce295d91a4bf",
+    "name": "Odisha Cyclone Shelter 2",
+    "asset_uuid": "976b02b3-b6d0-4259-83c7-5bd32d572451",
+    "x": -34.0,
+    "y": -23.0,
+    "z": 1.949
+  },
+  {
+    "uuid": "eb037f7a-16ad-47b1-9bfe-e007156f5dd2",
+    "name": "Odisha Cyclone Shelter 3",
+    "asset_uuid": "976b02b3-b6d0-4259-83c7-5bd32d572451",
+    "x": -16.0,
+    "y": 15.0,
+    "z": 1.674
+  },
+  {
+    "uuid": "36c947ef-e120-469c-a3e9-f43b10ca6317",
+    "name": "Odisha Cyclone Shelter 4",
+    "asset_uuid": "976b02b3-b6d0-4259-83c7-5bd32d572451",
+    "x": -18.0,
+    "y": -10.5,
+    "z": 1.111
+  },
+  {
+    "uuid": "1a475df5-14ab-4aea-a217-e6e4e0b5a0d7",
+    "name": "Power Line Hazard 3",
+    "asset_uuid": "99fe7d12-b626-4e90-a2ce-555bd7a94130",
+    "x": -3.2,
+    "y": 12.5,
+    "z": 0.831
+  },
+  {
+    "uuid": "2a1e6584-72b0-4216-9848-b72163a0b079",
+    "name": "Coastal Village Cluster 2",
+    "asset_uuid": "913f6ea2-3403-4564-b262-6e156cccab64",
+    "x": -29.42,
+    "y": -6.5,
+    "z": 0.697
+  },
+  {
+    "uuid": "92474c65-6f31-4c87-b20b-bcc9a830d861",
+    "name": "Coastal Village Cluster 5",
+    "asset_uuid": "913f6ea2-3403-4564-b262-6e156cccab64",
+    "x": -4.5,
+    "y": -5.8,
+    "z": 0.421
+  },
+  {
+    "uuid": "ba3f3461-38ac-4631-8bbb-dd99eb99ec43",
+    "name": "Coastal Village Cluster 6",
+    "asset_uuid": "913f6ea2-3403-4564-b262-6e156cccab64",
+    "x": 11.0,
+    "y": -14.5,
+    "z": 0.324
+  },
+  {
+    "uuid": "fa23068e-a5a6-4e1c-9a33-3e67a1906ee7",
+    "name": "Power Line Hazard 5",
+    "asset_uuid": "99fe7d12-b626-4e90-a2ce-555bd7a94130",
+    "x": 8.5,
+    "y": -18.0,
+    "z": 0.72
+  },
+  {
+    "uuid": "c4f6a62e-47b0-4245-8e3e-5053f8b01864",
+    "name": "Coastal Palm Tree 1",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -40.73,
+    "y": -4.48,
+    "z": 0.564
+  },
+  {
+    "uuid": "f984caf0-cace-4d44-b393-c5f8d4193828",
+    "name": "Coastal Palm Tree 2",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": 14.64,
+    "y": 17.58,
+    "z": 0.527
+  },
+  {
+    "uuid": "52335b7b-cba2-423c-8bee-6ab7afb00d49",
+    "name": "Coastal Palm Tree 3",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -39.57,
+    "y": -33.54,
+    "z": 0.847
+  },
+  {
+    "uuid": "ab6e2602-ffcc-45e0-af4e-dc6d3fd9ae3f",
+    "name": "Coastal Palm Tree 4",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -39.88,
+    "y": -26.26,
+    "z": 0.854
+  },
+  {
+    "uuid": "72c2dd52-ce7f-4db4-9e63-f93841ed7d0f",
+    "name": "Coastal Palm Tree 5",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -41.99,
+    "y": 23.11,
+    "z": 0.513
+  },
+  {
+    "uuid": "bae5c31f-014e-4808-b5b3-3401118241ac",
+    "name": "Coastal Palm Tree 7",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": 10.39,
+    "y": 32.76,
+    "z": 0.46
+  },
+  {
+    "uuid": "074a0434-79cb-4e21-818a-893f9389b042",
+    "name": "Coastal Palm Tree 6",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -43.64,
+    "y": -32.33,
+    "z": 0.741
+  },
+  {
+    "uuid": "7226e240-549d-4fdf-b133-d629684bfcaf",
+    "name": "Coastal Palm Tree 8",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -38.14,
+    "y": 22.78,
+    "z": 0.605
+  },
+  {
+    "uuid": "8100d52f-322d-4e0d-8b5b-9e535a64f775",
+    "name": "Coastal Palm Tree 9",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -26.05,
+    "y": -34.08,
+    "z": 1.043
+  },
+  {
+    "uuid": "bc3e9a77-52f1-48e9-9462-5d8f7d13d45d",
+    "name": "Coastal Palm Tree 10",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -11.96,
+    "y": 8.0,
+    "z": 0.541
+  },
+  {
+    "uuid": "bbce2ae0-9349-4865-92c2-6477ea7f8b17",
+    "name": "Coastal Palm Tree 11",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -21.18,
+    "y": 32.63,
+    "z": 1.047
+  },
+  {
+    "uuid": "3d870241-9e14-4370-8320-60d63425c96c",
+    "name": "Coastal Palm Tree 12",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -25.76,
+    "y": 11.17,
+    "z": 0.471
+  },
+  {
+    "uuid": "1f224b65-58a5-4255-a202-a9f3315b7066",
+    "name": "Coastal Palm Tree 13",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -38.09,
+    "y": 29.34,
+    "z": 0.663
+  },
+  {
+    "uuid": "d053fd43-748c-4436-b4fd-4be7fc5c1f5d",
+    "name": "Coastal Palm Tree 14",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -25.46,
+    "y": 7.76,
+    "z": 0.368
+  },
+  {
+    "uuid": "c5f0d760-3947-49fc-a031-12c0ac2a4091",
+    "name": "Coastal Palm Tree 15",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": 12.54,
+    "y": -30.1,
+    "z": 0.16
+  },
+  {
+    "uuid": "613d8c63-a008-4146-950d-c033f1258624",
+    "name": "Coastal Palm Tree 16",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": 16.5,
+    "y": 27.82,
+    "z": 0.361
+  },
+  {
+    "uuid": "ace4058e-d060-4620-8bef-208a755c6a3e",
+    "name": "Coastal Palm Tree 17",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -34.64,
+    "y": 33.92,
+    "z": 0.799
+  },
+  {
+    "uuid": "510ac172-4665-45d6-827b-e50805ae5177",
+    "name": "Coastal Palm Tree 18",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -7.5,
+    "y": 7.04,
+    "z": 0.502
+  },
+  {
+    "uuid": "df288d84-ac83-400c-aee4-39e8bcf59fd1",
+    "name": "Coastal Palm Tree 19",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -40.8,
+    "y": 10.1,
+    "z": 0.392
+  },
+  {
+    "uuid": "505346a1-eb18-4b88-8ca6-fc0b97f6ed1b",
+    "name": "Coastal Palm Tree 20",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -40.86,
+    "y": -17.88,
+    "z": 0.81
+  },
+  {
+    "uuid": "722e12d6-d209-4e29-8729-0a99da8bcd5c",
+    "name": "Fallen Palm Roadblock 1",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -9.84,
+    "y": -25.5,
+    "z": 0.996
+  },
+  {
+    "uuid": "c46d2f9c-e24d-4bce-9737-70a3aa3b98c7",
+    "name": "Fallen Palm Roadblock 2",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -2.88,
+    "y": -15.0,
+    "z": 0.842
+  },
+  {
+    "uuid": "c80bc847-e505-4f68-84bb-093f9c8dc31b",
+    "name": "Fallen Palm Roadblock 3",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": 4.13,
+    "y": 16.5,
+    "z": 1.087
+  },
+  {
+    "uuid": "9fbad252-8038-4234-a9e2-0d979f110c2e",
+    "name": "Fallen Palm Roadblock 4",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": 0.47,
+    "y": 27.0,
+    "z": 0.988
+  },
+  {
+    "uuid": "da04210f-7194-4021-96b8-36c050c61ca7",
+    "name": "Tropical Banyan Tree 1",
+    "asset_uuid": "61dfcf64-901d-41a8-a2be-9d702ca7cc56",
+    "x": -35.5,
+    "y": 26.5,
+    "z": 1.628
+  },
+  {
+    "uuid": "5c83c1d2-d996-4e44-aef0-a06c53f1bae2",
+    "name": "Tropical Banyan Tree 2",
+    "asset_uuid": "61dfcf64-901d-41a8-a2be-9d702ca7cc56",
+    "x": -26.5,
+    "y": 21.5,
+    "z": 2.308
+  },
+  {
+    "uuid": "80bb9fd5-1171-4867-bffb-9487d336d403",
+    "name": "Tropical Banyan Tree 3",
+    "asset_uuid": "61dfcf64-901d-41a8-a2be-9d702ca7cc56",
+    "x": -38.0,
+    "y": -25.0,
+    "z": 1.648
+  },
+  {
+    "uuid": "10dec760-2541-4ba5-a394-84efeb3eb2db",
+    "name": "Tropical Banyan Tree 4",
+    "asset_uuid": "61dfcf64-901d-41a8-a2be-9d702ca7cc56",
+    "x": -29.5,
+    "y": -26.5,
+    "z": 1.873
+  },
+  {
+    "uuid": "af722e7c-ab47-4a64-8ef9-2b275d580dac",
+    "name": "Tropical Banyan Tree 5",
+    "asset_uuid": "61dfcf64-901d-41a8-a2be-9d702ca7cc56",
+    "x": -14.5,
+    "y": 26.0,
+    "z": 2.234
+  },
+  {
+    "uuid": "af4c59a6-4c66-41b2-a07e-c72b19641f55",
+    "name": "Tropical Banyan Tree 6",
+    "asset_uuid": "61dfcf64-901d-41a8-a2be-9d702ca7cc56",
+    "x": -8.5,
+    "y": 19.0,
+    "z": 1.881
+  },
+  {
+    "uuid": "3092325f-dc3a-4051-b4e6-2aeeab0f2f3c",
+    "name": "Tropical Banyan Tree 7",
+    "asset_uuid": "61dfcf64-901d-41a8-a2be-9d702ca7cc56",
+    "x": -18.5,
+    "y": -16.5,
+    "z": 2.082
+  },
+  {
+    "uuid": "15d51ecb-4553-4045-b5aa-e84a56c851fc",
+    "name": "Tropical Banyan Tree 8",
+    "asset_uuid": "61dfcf64-901d-41a8-a2be-9d702ca7cc56",
+    "x": -11.0,
+    "y": -21.0,
+    "z": 1.947
+  },
+  {
+    "uuid": "bf51a579-6a99-4a27-a490-97c09906a45e",
+    "name": "Tropical Banyan Tree 9",
+    "asset_uuid": "61dfcf64-901d-41a8-a2be-9d702ca7cc56",
+    "x": 9.0,
+    "y": 29.0,
+    "z": 1.458
+  },
+  {
+    "uuid": "5c56e247-ca55-4184-9e01-c1676a69ed2d",
+    "name": "Tropical Banyan Tree 10",
+    "asset_uuid": "61dfcf64-901d-41a8-a2be-9d702ca7cc56",
+    "x": 4.5,
+    "y": -28.5,
+    "z": 1.531
+  },
+  {
+    "uuid": "2a2fafe8-96af-46ac-82aa-1ed5dabedb5f",
+    "name": "Tropical Banyan Tree 12",
+    "asset_uuid": "61dfcf64-901d-41a8-a2be-9d702ca7cc56",
+    "x": -33.5,
+    "y": 9.0,
+    "z": 2.463
+  },
+  {
+    "uuid": "ea83d35b-58de-4a36-84d6-4c1adda89911",
+    "name": "Tropical Banyan Tree 11",
+    "asset_uuid": "61dfcf64-901d-41a8-a2be-9d702ca7cc56",
+    "x": -37.0,
+    "y": 12.5,
+    "z": 2.506
+  },
+  {
+    "uuid": "f46de8c0-8e52-46a3-931b-6e995f83e704",
+    "name": "Coastal Plant Cluster 1",
+    "asset_uuid": "619e0578-315e-4c3b-a61d-1c88c4269a3b",
+    "x": -16.55,
+    "y": 34.35,
+    "z": 1.02
+  },
+  {
+    "uuid": "517ccb00-3e56-4cdf-b4d3-eb121adb2856",
+    "name": "Coastal Plant Cluster 2",
+    "asset_uuid": "619e0578-315e-4c3b-a61d-1c88c4269a3b",
+    "x": 2.55,
+    "y": -35.67,
+    "z": 0.448
+  },
+  {
+    "uuid": "d49f3cb8-43cb-4835-bd19-3553bad3afdb",
+    "name": "Coastal Plant Cluster 3",
+    "asset_uuid": "619e0578-315e-4c3b-a61d-1c88c4269a3b",
+    "x": -43.22,
+    "y": 12.73,
+    "z": 0.454
+  },
+  {
+    "uuid": "3092596b-7849-4975-bba8-574f944ca8c6",
+    "name": "Coastal Plant Cluster 4",
+    "asset_uuid": "619e0578-315e-4c3b-a61d-1c88c4269a3b",
+    "x": -45.77,
+    "y": 13.34,
+    "z": 0.436
+  },
+  {
+    "uuid": "220b9bdd-d4ec-4c4d-b149-a747a14c81f4",
+    "name": "Coastal Plant Cluster 5",
+    "asset_uuid": "619e0578-315e-4c3b-a61d-1c88c4269a3b",
+    "x": 17.57,
+    "y": 15.67,
+    "z": 0.378
+  },
+  {
+    "uuid": "e86c4597-c58a-4d7f-b41e-c76f9ac01f8b",
+    "name": "Coastal Plant Cluster 6",
+    "asset_uuid": "619e0578-315e-4c3b-a61d-1c88c4269a3b",
+    "x": 16.96,
+    "y": 34.09,
+    "z": 0.338
+  },
+  {
+    "uuid": "bb892bc6-1a6b-4634-b4bc-d958ebfb4407",
+    "name": "Coastal Plant Cluster 7",
+    "asset_uuid": "619e0578-315e-4c3b-a61d-1c88c4269a3b",
+    "x": -27.31,
+    "y": -22.58,
+    "z": 0.947
+  },
+  {
+    "uuid": "62ca4c95-af84-447b-8010-6a5c888e351a",
+    "name": "Coastal Plant Cluster 10",
+    "asset_uuid": "619e0578-315e-4c3b-a61d-1c88c4269a3b",
+    "x": 16.09,
+    "y": -2.95,
+    "z": 0.502
+  },
+  {
+    "uuid": "b9b4ed07-f40a-4d9f-a760-8e619aba5d5e",
+    "name": "Coastal Plant Cluster 11",
+    "asset_uuid": "619e0578-315e-4c3b-a61d-1c88c4269a3b",
+    "x": -15.72,
+    "y": -18.37,
+    "z": 0.684
+  },
+  {
+    "uuid": "279ddb69-73e2-4b62-a74d-82ee3d06a806",
+    "name": "Coastal Plant Cluster 8",
+    "asset_uuid": "619e0578-315e-4c3b-a61d-1c88c4269a3b",
+    "x": -44.63,
+    "y": 0.41,
+    "z": 0.424
+  },
+  {
+    "uuid": "584658d0-cbcf-4d83-9e7f-20b7049dcad7",
+    "name": "Coastal Plant Cluster 9",
+    "asset_uuid": "619e0578-315e-4c3b-a61d-1c88c4269a3b",
+    "x": -33.11,
+    "y": -30.31,
+    "z": 1.003
+  },
+  {
+    "uuid": "be5560a3-68bc-4db7-827b-6abd2f135ab6",
+    "name": "Coastal Plant Cluster 12",
+    "asset_uuid": "619e0578-315e-4c3b-a61d-1c88c4269a3b",
+    "x": -24.17,
+    "y": 30.43,
+    "z": 1.026
+  },
+  {
+    "uuid": "639f16e5-ed87-4079-8668-b8ab1b298abe",
+    "name": "Villager / Responder 2",
+    "asset_uuid": "b1d77acd-9c6d-4d94-823a-39da5938e918",
+    "x": -33.0,
+    "y": -20.5,
+    "z": 1.963
+  },
+  {
+    "uuid": "8d7aa575-1987-4e81-bcd9-a93b09d1d296",
+    "name": "Villager / Responder 4",
+    "asset_uuid": "b1d77acd-9c6d-4d94-823a-39da5938e918",
+    "x": -16.5,
+    "y": -13.0,
+    "z": 1.645
+  },
+  {
+    "uuid": "a3cf6a95-ea4b-4c1b-8c25-cbe5ff9c5b8a",
+    "name": "Villager / Responder 5",
+    "asset_uuid": "b1d77acd-9c6d-4d94-823a-39da5938e918",
+    "x": 7.2,
+    "y": 24.0,
+    "z": 1.681
+  },
+  {
+    "uuid": "ba552f16-cdde-4e03-8052-8dc49c5f067e",
+    "name": "Villager / Responder 6",
+    "asset_uuid": "b1d77acd-9c6d-4d94-823a-39da5938e918",
+    "x": 5.5,
+    "y": -24.5,
+    "z": 1.18
+  },
+  {
+    "uuid": "ecb26ead-7b9f-4232-a074-0564404d23a1",
+    "name": "Villager / Responder 7",
+    "asset_uuid": "b1d77acd-9c6d-4d94-823a-39da5938e918",
+    "x": -35.5,
+    "y": 11.0,
+    "z": 2.588
+  },
+  {
+    "uuid": "2a5ea1d1-230c-41f6-baf0-99e48377fd3f",
+    "name": "Villager / Responder 8",
+    "asset_uuid": "b1d77acd-9c6d-4d94-823a-39da5938e918",
+    "x": -11.0,
+    "y": 22.5,
+    "z": 2.195
+  },
+  {
+    "uuid": "d515f20e-0daf-4750-a734-736d15904eac",
+    "name": "Coastal Cattle 1",
+    "asset_uuid": "dc9b53af-f000-4a6d-986d-c31c2947767c",
+    "x": -35.0,
+    "y": 23.0,
+    "z": 1.941
+  },
+  {
+    "uuid": "7375292e-48af-475c-945a-b8a9d3736b99",
+    "name": "Coastal Cattle 2",
+    "asset_uuid": "dc9b53af-f000-4a6d-986d-c31c2947767c",
+    "x": -36.5,
+    "y": -21.0,
+    "z": 1.813
+  },
+  {
+    "uuid": "cff42f2b-b03f-42e7-af09-6bff710daf83",
+    "name": "Coastal Cattle 3",
+    "asset_uuid": "dc9b53af-f000-4a6d-986d-c31c2947767c",
+    "x": -12.0,
+    "y": 17.5,
+    "z": 1.926
+  },
+  {
+    "uuid": "15370084-407b-410b-bbaf-f23600983cb9",
+    "name": "Coastal Cattle 4",
+    "asset_uuid": "dc9b53af-f000-4a6d-986d-c31c2947767c",
+    "x": -14.0,
+    "y": -17.5,
+    "z": 2.06
+  },
+  {
+    "uuid": "f797c8d2-afe5-46d8-acbb-8ec8b23f5b87",
+    "name": "Village Dog 1",
+    "asset_uuid": "dbe50e5b-9aa1-401b-868e-c1c66fc29837",
+    "x": -28.5,
+    "y": 25.0,
+    "z": 2.147
+  },
+  {
+    "uuid": "91735e59-a26d-4151-8e92-6926049780a6",
+    "name": "Village Dog 2",
+    "asset_uuid": "dbe50e5b-9aa1-401b-868e-c1c66fc29837",
+    "x": -32.5,
+    "y": -24.0,
+    "z": 1.977
+  },
+  {
+    "uuid": "60b83d24-d37e-44d4-ab3d-367f135eafba",
+    "name": "Village Dog 3",
+    "asset_uuid": "dbe50e5b-9aa1-401b-868e-c1c66fc29837",
+    "x": -15.5,
+    "y": 21.0,
+    "z": 2.377
+  },
+  {
+    "uuid": "ddea61ee-18f4-497a-a6a3-6123d3092ef1",
+    "name": "Village Dog 4",
+    "asset_uuid": "dbe50e5b-9aa1-401b-868e-c1c66fc29837",
+    "x": 6.5,
+    "y": -26.5,
+    "z": 1.012
+  },
+  {
+    "uuid": "b1da7a70-41e2-4e72-be15-11495ed73a59",
+    "name": "Coastal Rescue Boat 1",
+    "asset_uuid": "094bfc95-6e09-4e20-9913-13030615bfe0",
+    "x": -12.0,
+    "y": -2.32,
+    "z": 0.78
+  },
+  {
+    "uuid": "d314562a-695f-4208-901f-8d99d6541936",
+    "name": "Coastal Rescue Boat 3",
+    "asset_uuid": "094bfc95-6e09-4e20-9913-13030615bfe0",
+    "x": -8.0,
+    "y": -8.5,
+    "z": 0.78
+  },
+  {
+    "uuid": "33844001-7239-463b-a8ef-6e6b108aa08e",
+    "name": "Coastal Rescue Boat 4",
+    "asset_uuid": "094bfc95-6e09-4e20-9913-13030615bfe0",
+    "x": 14.0,
+    "y": -15.5,
+    "z": 0.78
+  },
+  {
+    "uuid": "4627a89c-fec5-4c58-9321-63f5fbe2611d",
+    "name": "Relief Supply Truck 1",
+    "asset_uuid": "924fe0bd-234c-48e8-b11e-7b3d7d065694",
+    "x": -28.0,
+    "y": 23.0,
+    "z": 2.272
+  },
+  {
+    "uuid": "66be4547-8017-4fcc-a795-e52e8a56f606",
+    "name": "Relief Supply Truck 2",
+    "asset_uuid": "924fe0bd-234c-48e8-b11e-7b3d7d065694",
+    "x": -31.0,
+    "y": -20.0,
+    "z": 2.011
+  },
+  {
+    "uuid": "85d41479-5347-4aec-bb30-9602a8afa226",
+    "name": "Relief Supply Truck 3",
+    "asset_uuid": "924fe0bd-234c-48e8-b11e-7b3d7d065694",
+    "x": -6.75,
+    "y": -21.0,
+    "z": 0.68
+  },
+  {
+    "uuid": "4a67537b-c6eb-4336-b5e1-8499835d9ee8",
+    "name": "CycloneSwarm Drone 1 (Strip A)",
+    "asset_uuid": "a6ccf9fb-ceaf-4084-87f6-f8e9f5c8d5b7",
+    "x": -42.8,
+    "y": -22.0,
+    "z": 8.5
+  },
+  {
+    "uuid": "ea1f1779-3166-4479-9e64-689545a3ac12",
+    "name": "CycloneSwarm Drone 2 (Strip B)",
+    "asset_uuid": "a6ccf9fb-ceaf-4084-87f6-f8e9f5c8d5b7",
+    "x": -28.4,
+    "y": -6.0,
+    "z": 8.5
+  },
+  {
+    "uuid": "c288c5f3-88f5-4fbc-aad6-53acc0bdf2c7",
+    "name": "West Creek Arch Bridge (Intact)",
+    "asset_uuid": "fdb8702f-0a43-45c3-af52-9a59f8985ddc",
+    "x": -26.0,
+    "y": -2.7,
+    "z": 0.0
+  },
+  {
+    "uuid": "fab4a865-367d-44cf-8461-fce3b2cbef00",
+    "name": "CycloneSwarm Drone 3 (Strip C)",
+    "asset_uuid": "a6ccf9fb-ceaf-4084-87f6-f8e9f5c8d5b7",
+    "x": -14.0,
+    "y": 12.0,
+    "z": 8.5
+  },
+  {
+    "uuid": "a263762b-db93-453f-8104-2c5c76c13b7f",
+    "name": "CycloneSwarm Drone 4 (Strip D)",
+    "asset_uuid": "a6ccf9fb-ceaf-4084-87f6-f8e9f5c8d5b7",
+    "x": 0.4,
+    "y": 5.6,
+    "z": 8.5
+  },
+  {
+    "uuid": "9538cba2-3e8f-4365-afa9-df6c27bce7f9",
+    "name": "Intact Power Line 1",
+    "asset_uuid": "4e5c427e-ba30-4898-84ce-6cc54e97660a",
+    "x": -33.5,
+    "y": 21.0,
+    "z": 2.119
+  },
+  {
+    "uuid": "3c5edc5f-9d33-4214-a17c-9bb123e2373f",
+    "name": "CycloneSwarm Drone 5 (Strip E)",
+    "asset_uuid": "a6ccf9fb-ceaf-4084-87f6-f8e9f5c8d5b7",
+    "x": 14.8,
+    "y": -15.0,
+    "z": 8.5
+  },
+  {
+    "uuid": "715154f1-1a0e-4b58-a9ea-a70bb84c529c",
+    "name": "Intact Power Line 2",
+    "asset_uuid": "4e5c427e-ba30-4898-84ce-6cc54e97660a",
+    "x": -31.5,
+    "y": -20.0,
+    "z": 1.996
+  },
+  {
+    "uuid": "8d8695c2-287d-4c04-b75b-e1fd64b82e2a",
+    "name": "Intact Power Line 3",
+    "asset_uuid": "4e5c427e-ba30-4898-84ce-6cc54e97660a",
+    "x": -11.0,
+    "y": 20.5,
+    "z": 2.139
+  },
+  {
+    "uuid": "cb84492c-0fd2-4bc4-820c-94e165064d5d",
+    "name": "Intact Power Line 4",
+    "asset_uuid": "4e5c427e-ba30-4898-84ce-6cc54e97660a",
+    "x": 6.8,
+    "y": -24.5,
+    "z": 0.9
+  },
+  {
+    "uuid": "acb15c93-04ed-43a8-8143-66297a17893b",
+    "name": "Intact Coastal Village 1",
+    "asset_uuid": "056c172e-69c9-4c62-9121-88b477570f29",
+    "x": -27.5,
+    "y": 27.5,
+    "z": 2.036
+  },
+  {
+    "uuid": "e8165fad-534b-4cdc-bfd6-4bceea5ed806",
+    "name": "Intact Coastal Village 2",
+    "asset_uuid": "056c172e-69c9-4c62-9121-88b477570f29",
+    "x": -36.5,
+    "y": -26.5,
+    "z": 1.648
+  },
+  {
+    "uuid": "de38c21a-e26e-4a9e-9aa1-eff51541cd3a",
+    "name": "Intact Coastal Village 3",
+    "asset_uuid": "056c172e-69c9-4c62-9121-88b477570f29",
+    "x": -10.5,
+    "y": 25.5,
+    "z": 2.037
+  },
+  {
+    "uuid": "4193fd19-a8ba-4389-b961-58a35a38dbad",
+    "name": "Intact Coastal Village 4",
+    "asset_uuid": "056c172e-69c9-4c62-9121-88b477570f29",
+    "x": -16.0,
+    "y": -21.5,
+    "z": 2.152
+  },
+  {
+    "uuid": "c2373417-043d-428c-9c54-15635ab628ea",
+    "name": "Intact Coastal Village 5",
+    "asset_uuid": "056c172e-69c9-4c62-9121-88b477570f29",
+    "x": 8.2,
+    "y": 26.2,
+    "z": 1.688
+  },
+  {
+    "uuid": "744e2f57-3695-439c-895f-2c25b09bddf9",
+    "name": "Fallen Banyan Tree 4",
+    "asset_uuid": "f2a110b6-d904-4296-a062-e9ce846ca4e7",
+    "x": 5.5,
+    "y": -22.5,
+    "z": 1.098
+  },
+  {
+    "uuid": "1a65e0dd-607f-49c8-8999-caaf73f4f746",
+    "name": "Fallen Coastal Palm 5",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": -13.91014665988142,
+    "y": -12.26827105783633,
+    "z": 0.6565813951205643
+  },
+  {
+    "uuid": "860ced00-4f9f-499c-b359-71532e2ca30d",
+    "name": "Coastal Village Cluster 4",
+    "asset_uuid": "913f6ea2-3403-4564-b262-6e156cccab64",
+    "x": -23.0,
+    "y": 6.2,
+    "z": 0.905
+  },
+  {
+    "uuid": "e4e90fb8-83f5-4f3d-a5fe-f3e57d8d8fd1",
+    "name": "Coastal Rescue Boat 2",
+    "asset_uuid": "094bfc95-6e09-4e20-9913-13030615bfe0",
+    "x": 15.0,
+    "y": 9.23,
+    "z": 0.78
+  },
+  {
+    "uuid": "ac8a2d6f-dfa2-4e4a-b876-026a05f840ca",
+    "name": "Relief Supply Truck 4",
+    "asset_uuid": "924fe0bd-234c-48e8-b11e-7b3d7d065694",
+    "x": 4.91,
+    "y": 11.25,
+    "z": 0.99
+  },
+  {
+    "uuid": "a7592ec8-61b7-4152-bba9-c43e20e5eabb",
+    "name": "Fallen Banyan Tree 1",
+    "asset_uuid": "f2a110b6-d904-4296-a062-e9ce846ca4e7",
+    "x": -23.819759315960983,
+    "y": 19.45947454197194,
+    "z": 1.5230962738401757
+  },
+  {
+    "uuid": "2fec81c6-5cfb-4bfb-808e-63bef4f44e44",
+    "name": "Fallen Banyan Tree 3",
+    "asset_uuid": "f2a110b6-d904-4296-a062-e9ce846ca4e7",
+    "x": -3.2829402197161532,
+    "y": 15.982927676326472,
+    "z": 1.038017130449991
+  },
+  {
+    "uuid": "335e0417-83e3-418a-8174-c2731543c64a",
+    "name": "Fallen Banyan Tree 2",
+    "asset_uuid": "f2a110b6-d904-4296-a062-e9ce846ca4e7",
+    "x": -26.221601589333055,
+    "y": -16.09482589408782,
+    "z": 0.34615216510821484
+  },
+  {
+    "uuid": "6c788c46-9c0d-40c4-bf54-67acd6c5447b",
+    "name": "Fallen Coastal Palm 6",
+    "asset_uuid": "5cd1ad31-bdf1-42a6-aa2e-55b28c75ddeb",
+    "x": 9.657235349779105,
+    "y": 21.810759392081277,
+    "z": 0.6994082662955314
+  },
+  {
+    "uuid": "5bdd911c-aa2f-4a75-8f2e-0961f07db05d",
+    "name": "Mega Odisha Post-Flood Terrain (100x80m)",
+    "asset_uuid": "f98ca1eb-0dd7-4616-98d1-1a9c90a936b6",
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  {
+    "uuid": "3a775bcb-23e2-4dd3-bfd2-bec79ee4cdfc",
+    "name": "Main River Arch Bridge (Broken Pieces)",
+    "asset_uuid": "1e920bc9-776f-4fe5-a727-adab9fecffc5",
+    "x": 4.65,
+    "y": 5.62,
+    "z": 0.0
+  },
+  {
+    "uuid": "8a29121f-2e36-4f88-b945-897e8fc62b22",
+    "name": "Villager / Responder 1",
+    "asset_uuid": "b1d77acd-9c6d-4d94-823a-39da5938e918",
+    "x": -29.5,
+    "y": 22.0,
+    "z": 2.245
+  },
+  {
+    "uuid": "299ffc4a-1493-4fb4-b4cc-f50c597f0f57",
+    "name": "Villager / Responder 3",
+    "asset_uuid": "b1d77acd-9c6d-4d94-823a-39da5938e918",
+    "x": -14.5,
+    "y": 16.5,
+    "z": 1.882
+  }
+]
