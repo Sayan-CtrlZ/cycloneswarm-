@@ -8,3 +8,5 @@ node_modules/
 .next/
 dist/
 out/
+*.tsbuildinfo
+backend/scene_twins_snapshot.json

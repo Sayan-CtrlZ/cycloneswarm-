@@ -63,6 +63,8 @@ Three.js 3D twin view featuring quadcopter scan cones, flooded Odisha coastal te
 ### Cyberwave 100m × 80m Digital Twin Environment
 Mirrored Cyberwave 3D scene populated with coastal shelters, village clusters, power-line hazards, damaged embankments, rescue boats, and relief trucks.
 
+**Public Live Digital Twin Workspace:** [https://cyberwave.com/sayans-workspace/envs/cycloneswarm-mega-odisha-coast-100x80m](https://cyberwave.com/sayans-workspace/envs/cycloneswarm-mega-odisha-coast-100x80m) *(also embedded directly in the web app via the **Digital Twin** navigation button at `/digital-twin`)*.
+
 ![Cyberwave 3D Digital Twin Scene](frontend/public/cyberwave_view.png)
 
 ---
@@ -132,7 +134,7 @@ Odisha is globally recognized for pre-landfall cyclone preparedness—delivering
 
 | Technology | How CycloneSwarm Uses It | Implementation |
 | :--- | :--- | :--- |
-| **Cyberwave** | Streams 30 Hz live drone positions, 3D banking quaternions, and spinning propeller joint states (`prop_fl_joint`–`prop_rr_joint`) over TLS MQTT (`mqtt.cyberwave.com:8883`) alongside background REST checkpoints into the 100m × 80m Odisha coastal digital twin environment. | [cyberwave_adapter.py](backend/cyberwave_adapter.py) |
+| **Cyberwave** | Streams 30 Hz live drone positions, 3D banking quaternions, and spinning propeller joint states (`prop_fl_joint`–`prop_rr_joint`) over TLS MQTT (`mqtt.cyberwave.com:8883`) alongside background REST checkpoints into the [100m × 80m Odisha coastal digital twin environment](https://cyberwave.com/sayans-workspace/envs/cycloneswarm-mega-odisha-coast-100x80m) (viewable in-app at `/digital-twin`). | [cyberwave_adapter.py](backend/cyberwave_adapter.py) |
 | **Prune** | Acts as the managed AI gateway (`https://api.withprune.com/v1`) routing CycloneSwarm AI's multilingual briefings, crew triage, and Q&A calls with encrypted server-side key vaulting, spend/prompt protections, response caching, and signed usage metadata (`prune_metadata`), supporting both OpenAI-style and Gemini-native `candidates` payloads. | [llm_client.py](backend/llm_client.py) |
 | **Featherless AI** | Integrated as an OpenAI-compatible serverless open-weights inference fallback (`https://api.featherless.ai/v1`, e.g. `Qwen/Qwen2.5-7B-Instruct`) inside the unified LLM client chain before deterministic template fallback. | [llm_client.py](backend/llm_client.py) |
 
@@ -186,6 +188,7 @@ cycloneswarm/
 │   └── src/
 │       ├── app/
 │       │   ├── api/             # Vercel serverless AI routes (/api/briefing, /api/ai/*)
+│       │   ├── digital-twin/    # Embedded live Cyberwave digital twin view (/digital-twin)
 │       │   ├── globals.css      # Dark & Light theme studio stylesheet
 │       │   ├── layout.tsx       # Root layout and metadata
 │       │   └── page.tsx         # Workbench orchestrator & WebSocket client
@@ -199,7 +202,13 @@ cycloneswarm/
 │       ├── utils/browserSimulator.ts # Standalone 30 Hz browser simulation engine
 │       ├── utils/offlineHelpers.ts  # Client-side CSV export & local template helpers
 │       └── types/cyclone.ts         # Shared TypeScript interfaces
-├── docs/                        # Product Requirements Document (CycloneSwarm_PRD_BW.pdf)
+├── docs/
+│   ├── README.md                # Documentation hub & index
+│   ├── ARCHITECTURE.md          # Dual execution modes, 30 Hz physics, & routing
+│   ├── API_REFERENCE.md         # REST, WebSocket (/stream), & Next.js /api/* specs
+│   ├── AI_AND_GUARDRAILS.md     # Prune/Featherless chain, guardrails, & taxonomy
+│   ├── DEPLOYMENT.md            # Vercel & full-stack deployment + testing guide
+│   └── CycloneSwarm_PRD_BW.pdf  # Product Requirements Document
 └── .env.example                 # Environment variable template
 ```
 
@@ -349,6 +358,8 @@ npm run build
 | `GET` / `DELETE` | `/runs/{record_id}` | Load a saved run for replay or delete a stored run |
 | `GET` | `/export/csv` | Download issue log (with causes and recommended actions) as a CSV report |
 | `WS` | `/stream` | Live event stream (`scenario.sync`, `drone.position`, `issue.detected`, `routing.updated`, `survey.complete`) |
+
+For full request/response schemas, security middleware, and Next.js `/api/*` serverless routes, see [docs/API_REFERENCE.md](docs/API_REFERENCE.md). Also see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/AI_AND_GUARDRAILS.md](docs/AI_AND_GUARDRAILS.md), and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ---
 

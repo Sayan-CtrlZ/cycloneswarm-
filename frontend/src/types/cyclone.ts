@@ -162,23 +162,6 @@ export interface BriefingResponse {
   facts?: Record<string, unknown>;
 }
 
-export interface AiStatusResponse {
-  preferred_provider: string;
-  active_provider: string;
-  active_model: string;
-  available_prune_models: string[];
-  providers: {
-    prune: { configured: boolean; source: string; model: string; base_url: string };
-    featherless: { configured: boolean; source: string; model: string; base_url: string };
-  };
-  last_provider_used: string;
-  last_model_used: string;
-  last_latency_ms: number | null;
-  last_error: string | null;
-  last_prune_receipt: Record<string, unknown> | null;
-  total_calls: number;
-}
-
 export interface AiDispatchAction {
   rank: number;
   grid_ref: string;
