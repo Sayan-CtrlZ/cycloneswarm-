@@ -9,9 +9,9 @@
   },
   "dependencies": {
     "@types/three": "^0.187.0",
-    "next": "15.3.0",
-    "react": "19.0.0",
-    "react-dom": "19.0.0",
+    "next": "^15.3.9",
+    "react": "^19.0.9",
+    "react-dom": "^19.0.9",
     "three": "^0.187.0"
   },
   "devDependencies": {
